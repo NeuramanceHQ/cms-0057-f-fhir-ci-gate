@@ -43,3 +43,7 @@ jobs:
 ## Need Continuous Healthcare Compliance Screening (OIG LEIE / OFAC / Formal Attestations)?
 
 Upgrade for automated monthly HHS OIG LEIE exclusion checks, federal debarment screening, and signed compliance APIs at **[verify.neuramance.com Pro](https://verify.neuramance.com/go/pro)**, **[Team](https://verify.neuramance.com/go/team)**, or **[Enterprise](https://verify.neuramance.com/go/enterprise)**.
+
+## Managed Cloud API (Pay-Per-Event, Zero Setup)
+
+Need a hosted REST/MCP API without setting up CI runners? Run this exact `0`-import Idris 2 Wasm64 CMS-0057-F FHIR auditor on demand (`$0.004`/audit, SARIF 2.1.0 + SHA-256 receipts) via **[Neuramance 5-Statute Compliance Auditor on Apify](https://apify.com/neuramance/us-gov-contracts-grants-mcp)** (`mode: "statutory_compliance"`, `statute: "cms_0057_fhir"`).
