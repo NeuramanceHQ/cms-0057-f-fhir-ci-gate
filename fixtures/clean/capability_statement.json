@@ -1,0 +1,40 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "cms-0057-f-payer-r4",
+  "status": "active",
+  "fhirVersion": "4.0.1",
+  "format": ["application/fhir+json"],
+  "implementationGuide": [
+    "http://hl7.org/fhir/us/carin-bb/ImplementationGuide/hl7.fhir.us.carin-bb",
+    "http://hl7.org/fhir/us/davinci-pdex/ImplementationGuide/hl7.fhir.us.davinci-pdex",
+    "http://hl7.org/fhir/us/davinci-pas/ImplementationGuide/hl7.fhir.us.davinci-pas",
+    "http://hl7.org/fhir/us/davinci-crd/ImplementationGuide/hl7.fhir.us.davinci-crd",
+    "http://hl7.org/fhir/us/davinci-dtr/ImplementationGuide/hl7.fhir.us.davinci-dtr"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "security": {
+        "cors": true,
+        "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "SMART-on-FHIR"
+              }
+            ]
+          }
+        ]
+      },
+      "resource": [
+        { "type": "Patient" },
+        { "type": "ExplanationOfBenefit" },
+        { "type": "Group", "operation": [{ "name": "export" }] },
+        { "type": "Parameters", "operation": [{ "name": "member-match" }] },
+        { "type": "Claim", "operation": [{ "name": "submit" }] },
+        { "type": "ClaimResponse" }
+      ]
+    }
+  ]
+}

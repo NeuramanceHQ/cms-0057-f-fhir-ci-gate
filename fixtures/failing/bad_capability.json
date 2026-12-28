@@ -1,0 +1,12 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "incomplete-payer-cap",
+  "status": "active",
+  "fhirVersion": "3.0.2",
+  "rest": [
+    {
+      "mode": "server",
+      "resource": [{ "type": "Patient" }]
+    }
+  ]
+}

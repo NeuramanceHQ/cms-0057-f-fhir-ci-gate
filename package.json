@@ -1,0 +1,26 @@
+{
+  "name": "cms-0057-f-fhir-ci-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency CMS-0057-F HL7 FHIR R4, Da Vinci PAS/CRD/DTR, and 72h/7d Prior Authorization SLA compliance CI gate powered by a freestanding 0-import Wasm64 Idris 2 formal kernel.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/test_action.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "cms-0057-f",
+    "fhir",
+    "fhir-r4",
+    "davinci-pas",
+    "prior-authorization",
+    "healthcare-compliance",
+    "sarif",
+    "github-actions",
+    "wasm64",
+    "idris2"
+  ]
+}

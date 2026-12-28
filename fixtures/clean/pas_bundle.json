@@ -1,0 +1,46 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "ClaimResponse",
+        "id": "pas-urgent-ok-1",
+        "meta": {
+          "profile": ["http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse"]
+        },
+        "identifier": [{ "system": "http://example.org/x12-278", "value": "278-2026-0001" }],
+        "status": "active",
+        "outcome": "complete",
+        "priority": { "coding": [{ "code": "urgent" }] },
+        "submittedAt": "2026-12-20T08:00:00Z",
+        "created": "2026-12-22T20:00:00Z",
+        "request": { "reference": "Claim/pa-0001" },
+        "disposition": "Approved for inpatient cardiac telemetry under medical necessity policy CP-412."
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ClaimResponse",
+        "id": "pas-standard-denied-ok-2",
+        "meta": {
+          "profile": ["http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse"]
+        },
+        "identifier": [{ "system": "http://example.org/x12-278", "value": "278-2026-0002" }],
+        "status": "active",
+        "outcome": "error",
+        "priority": { "coding": [{ "code": "normal" }] },
+        "submittedAt": "2026-12-10T12:00:00Z",
+        "created": "2026-12-16T12:00:00Z",
+        "request": { "reference": "Claim/pa-0002" },
+        "error": [
+          {
+            "code": {
+              "text": "Missing required 6-week conservative physical therapy documentation per LCD L34220."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

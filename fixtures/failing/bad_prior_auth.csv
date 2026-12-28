@@ -1,0 +1,5 @@
+request_id,priority,submitted_at,decided_at,outcome,denial_reason,pas_profile,x12_278_id,notes
+PA-BAD-1,urgent,2026-12-20T00:00:00Z,2026-12-23T00:01:00Z,approved,,http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse,278-9001,Missed 72h by 1 minute
+PA-BAD-2,standard,2026-12-10T00:00:00Z,2026-12-12T00:00:00Z,denied,denied,http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse,278-9002,Generic denial fails CMS-0057-F
+PA-BAD-3,standard,2026-12-10T00:00:00Z,2026-12-11T00:00:00Z,approved,,http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse,278-9003,Patient MRN:A8849201 leaked
+PA-BAD-4,standard,2026-12-10T00:00:00Z,2026-12-11T00:00:00Z,approved,,,278-9004,Missing Da Vinci PAS profile

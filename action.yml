@@ -1,0 +1,69 @@
+name: 'CMS-0057-F FHIR R4 & Prior Auth Compliance CI Gate (Wasm64)'
+description: 'Zero-dep HL7 FHIR R4 / Da Vinci PAS CMS-0057-F (Jan 1 2027) compliance & 72h/7d SLA SARIF gate backed by a 0-import Idris 2 Wasm64 kernel.'
+author: 'Neuramance, LLC'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file path to scan for FHIR R4 CapabilityStatement, Da Vinci PAS ClaimResponse/Bundle JSON, or Prior Auth SLA CSV files.'
+    required: false
+    default: '.'
+  require-all-apis:
+    description: 'Require all 4 mandatory Jan 1, 2027 CMS-0057-F FHIR APIs (Patient Access, Provider Access, Payer-to-Payer, Prior Authorization).'
+    required: false
+    default: 'true'
+  max-sla-breaches:
+    description: 'Maximum allowed CMS-0057-F statutory SLA breaches (72h urgent / 7d standard).'
+    required: false
+    default: '0'
+  max-denial-reason-errors:
+    description: 'Maximum allowed denied/partial prior authorizations missing a specific statutory denial reason.'
+    required: false
+    default: '0'
+  max-profile-errors:
+    description: 'Maximum allowed FHIR R4, SMART OAuth2, Da Vinci PAS/CRD/DTR profile, or X12 278 mapping errors.'
+    required: false
+    default: '0'
+  max-phi-leak-errors:
+    description: 'Maximum allowed unredacted PHI (SSN/MRN/MBI/DOB) exposures in free-text fields.'
+    required: false
+    default: '0'
+  sarif-out:
+    description: 'Output path for SARIF 2.1.0 report for GitHub Code Scanning.'
+    required: false
+    default: 'cms-0057-f-audit.sarif'
+  report-out:
+    description: 'Output path for deterministic JSON attestation report.'
+    required: false
+    default: 'cms-0057-f-audit.json'
+  fail-on-policy:
+    description: 'Exit non-zero when formal Wasm64 policy verdict is FAIL.'
+    required: false
+    default: 'true'
+outputs:
+  decision:
+    description: 'Formal Wasm64 gate decision: PASS or FAIL.'
+  reason:
+    description: 'Machine-readable formal verdict reason.'
+  score:
+    description: 'Deterministic CMS-0057-F compliance score (0-100).'
+  grade:
+    description: 'Compliance grade (A-F).'
+  apis-covered:
+    description: 'Count of mandatory Jan 1, 2027 CMS-0057-F FHIR APIs covered (0-4).'
+  all-four-apis-live:
+    description: 'Whether all 4 mandatory CMS-0057-F FHIR APIs are declared.'
+  decisions-audited:
+    description: 'Total prior authorization decisions audited.'
+  findings-count:
+    description: 'Total compliance, SLA, denial-reason, profile, and PHI findings detected.'
+  receipt-sha256:
+    description: 'Deterministic SHA-256 attestation receipt.'
+  sarif-path:
+    description: 'Path to generated SARIF 2.1.0 file.'
+  report-path:
+    description: 'Path to generated JSON report file.'
+runs:
+  using: 'node24'
+  main: 'src/index.mjs'
